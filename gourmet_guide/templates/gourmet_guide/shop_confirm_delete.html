@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop list</title>
+</head>
+<body>
+  {% extends './base.html' %} 
+
+  {% block content %}
+  <h1>お店情報のの削除</h1>
+  <p>「{{ object.name }}」を削除しますか？</p>
+  <form action="" method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="submit delete">削除
+      {{ object|yesno:'更新,作成' }}
+    </button>
+  </form>
+
+<div>
+  <a href="Javascript:history.back()">&lt; 戻る</a>
+</div>
+
+  {% endblock %}
+</body>
+
+</html>
